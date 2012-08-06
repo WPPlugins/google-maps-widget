@@ -2,9 +2,9 @@
 /*
 Plugin Name: Google Maps Widget
 Plugin URI: http://wordpress.org/extend/plugins/google-maps-widget/
-Description: Display a single-image super-fast loading Google map in a widget. A larger, full featured map is available on click in a lightbox.
+Description: Display a single-image super-fast loading Google map in a widget. A larger, full featured map is available on click in a lightbox. 
 Author: Web factory Ltd
-Version: 0.4
+Version: 0.11
 Author URI: http://www.webfactoryltd.com/
 */
 
@@ -13,10 +13,8 @@ if (!function_exists('add_action')) {
   die('Please don\'t open this file directly!');
 }
 
-
-define('GMW_VER', '0.4');
-require 'gmw-widget.php';
-
+define('GOOGLE_MAPS_WIDGET_CORE_VER', '0.1');
+require_once 'gmw-widget.php';
 
 class GMW {
    function init() {
@@ -28,13 +26,10 @@ class GMW {
         add_filter('plugin_action_links_' . basename(dirname(__FILE__)) . '/' . basename(__FILE__),
                    array(__CLASS__, 'plugin_action_links'));
         add_filter('plugin_row_meta', array(__CLASS__, 'plugin_meta_links'), 10, 2);
-
-        // enqueue admin scripts
-        add_action('admin_enqueue_scripts', array(__CLASS__, 'admin_enqueue_scripts'));
       } else {
-        // enqueue frontend scripts
-        add_action('wp_enqueue_scripts', array(__CLASS__, 'enqueue_scripts'));
-        add_action('wp_footer', array(__CLASS__, 'dialogs_markup'));
+          // enqueue frontend scripts
+          add_action('wp_enqueue_scripts', array(__CLASS__, 'enqueue_scripts'));
+          add_action('wp_footer', array(__CLASS__, 'dialogs_markup'));
       }
    } // init
 
@@ -86,67 +81,32 @@ class GMW {
   function dialogs_markup() {
        $out = '';
        $widgets = GoogleMapsWidget::$widgets;
-
+       
        if (!$widgets) {
-         wp_dequeue_script('gmw');
-         wp_dequeue_script('gmw-fancybox');
          return;
        }
-
+       
        foreach ($widgets as $widget) {
-         if ($widget['bubble']) {
-           $iwloc = 'addr';
-         } else {
-           $iwloc = 'near';
-         }
-         $map_url = 'http://maps.google.com/maps?hl=en&amp;ie=utf8&amp;output=embed&amp;iwloc=' . $iwloc . '&amp;iwd=1&amp;mrt=loc&amp;t=' . $widget['type'] . '&amp;q=' . urlencode(remove_accents($widget['address'])) . '&amp;z=' . urlencode($widget['zoom']) . '';
-
-         $out .= '<div class="gmw-dialog" style="display: none;" data-map-height="' . $widget['height'] . '" data-map-width="' . $widget['width'] . '" data-map-skin="' . $widget['skin'] . '" data-map-iframe-url="' . $map_url . '" id="dialog-' . $widget['id'] . '" title="' . esc_attr($widget['title']) . '">';
-         if ($widget['header']) {
-          $out .= '<div class="gmw-header"><i>' . do_shortcode($widget['header']) . '</i></div>';
-         }
+         $out .= '<div class="gmw-dialog" style="display: none;" data-iframe-url="http://maps.google.co.uk/maps?hl=en&amp;ie=utf8&amp;output=embed&amp;iwloc=A&amp;iwd=1&amp;mrt=loc&amp;t=' . $widget['lightbox_type'] . '&amp;q=' . urlencode($widget['address']) . '&amp;z=' . urlencode($widget['lightbox_zoom']) . '" id="dialog-' . $widget['id'] . '" title="' . $widget['title'] . '">';
          $out .= '<div class="gmw-map"></div>';
          if ($widget['footer']) {
-          $out .= '<div class="gmw-footer"><i>' . do_shortcode($widget['footer']) . '</i></div>';
+          $out .= '<div class="gmw-footer" style="padding: 5px;"><i>' . do_shortcode($widget['footer']) . '</i></div>';
          }
-         $out .= "</div>\n";
+         $out .= "</div>\n";  
        } // foreach $widgets
-
+       
        echo $out;
    } // run_scroller
 
 
-   // enqueue frontend scripts if necessary
+  // enqueue frontend scripts if necessary
    function enqueue_scripts() {
      if (is_active_widget(false, false, 'googlemapswidget', true)) {
-       wp_enqueue_style('gmw', plugins_url('/css/gmw.css', __FILE__), array(), GMW_VER);
-       wp_enqueue_script('gmw-fancybox', plugins_url('/js/jquery.fancybox.pack.js', __FILE__), array('jquery'), GMW_VER, true);
-       wp_enqueue_script('gmw', plugins_url('/js/gmw.js', __FILE__), array('jquery'), GMW_VER, true);
+       wp_enqueue_style('wp-jquery-ui-dialog');
+       wp_enqueue_script('jquery-ui-dialog');
+       wp_enqueue_script('gmw', plugins_url('/js/gmw.js', __FILE__), array('jquery'), '1.0');
      }
     } // enqueue_scripts
-
-
-    // enqueue CSS and JS scripts on widgets page
-    function admin_enqueue_scripts() {
-      if (self::is_plugin_admin_page()) {
-        wp_enqueue_script('jquery-ui-tabs');
-        wp_enqueue_script('gmw-cookie', plugins_url('js/jquery.cookie.js', __FILE__), array('jquery'), GMW_VER, true);
-        wp_enqueue_script('gmw-admin', plugins_url('js/gmw-admin.js', __FILE__), array('jquery'), GMW_VER, true);
-        wp_enqueue_style('gmw-admin', plugins_url('css/gmw-admin.css', __FILE__), array(), GMW_VER);
-      } // if
-    } // admin_enqueue_scripts
-
-
-    // check if plugin's admin page is shown
-    function is_plugin_admin_page() {
-      $current_screen = get_current_screen();
-
-      if ($current_screen->id == 'widgets') {
-        return true;
-      } else {
-        return false;
-      }
-    } // is_plugin_admin_page
 
 
     // helper function for creating dropdowns
