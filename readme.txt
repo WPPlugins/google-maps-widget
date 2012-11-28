@@ -4,14 +4,16 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=paypa
 Tags: google maps, maps, gmaps, widget, lightbox, map, google map, fancybox, fancybox2
 License: GPLv2 or later
 Requires at least: 3.2
-Tested up to: 3.4.1
-Stable tag: 0.3
+Tested up to: 3.4.2
+Stable tag: 0.4
 
 Displays a single-image super-fast loading Google map in a widget. A larger map with all the usual features is available on click in a lightbox.
 
 == Description ==
 
-More features, videos and demos are coming up on a daily basis! Till then here are the widget's features. Give us a shout <a href="http://twitter.com/WebFactoryLtd">@WebFactoryLtd</a>.
+Check out the [Google Maps Widget video](http://www.youtube.com/watch?v=y1siX9ha7Pw) or give us a shout <a href="http://twitter.com/WebFactoryLtd">@WebFactoryLtd</a>.
+
+http://www.youtube.com/watch?v=y1siX9ha7Pw&hd=1
 
 **General widget options**
 
@@ -31,6 +33,7 @@ More features, videos and demos are coming up on a daily basis! Till then here a
 * map size - width & height
 * map type - road, satellite, map or hybrid
 * zoom level
+* skin
 * show/hide address bubble
 * show/hide map title
 * header text
@@ -75,6 +78,22 @@ If you can figure it out open a thread in the support forums.
 4. Widget options - lightbox map
 
 == Changelog ==
+
+= 0.4 =
+* 2012/11/28
+* fixed non UTF-8 address bug
+
+= 0.37 =
+* 2012/11/19
+* fixed bug to use google.com instead of google.co.uk
+
+= 0.35 =
+* 2012/09/28
+* added 4 skins for lightbox
+
+= 0.31 =
+* 2012/09/14
+* fix for bad themes which don't respect proper sidebar markup
 
 = 0.3 =
 * 2012/09/04
